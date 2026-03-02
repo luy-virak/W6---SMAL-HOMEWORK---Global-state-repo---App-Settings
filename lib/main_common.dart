@@ -7,9 +7,7 @@ import 'ui/screens/settings/settings_screen.dart';
 import 'ui/states/settings_state.dart';
 import 'ui/theme/theme.dart';
 
-///
-/// Launch the application with the given list of providers
-///
+
 void mainCommon(List<SingleChildWidget> providers) {
   runApp(
     MultiProvider(
@@ -35,10 +33,19 @@ class _MyAppState extends State<MyApp> {
   final List<Widget> _pages = [LibraryScreen(), FavoriteScreen(), SettingsScreen()];
 
   @override
+  void initState() {
+    super.initState();
+  
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<AppSettingsState>().init();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     
-    // 1- Get the globbal settings state
-    AppSettingsState settingsState = context.read<AppSettingsState>();
+  
+    AppSettingsState settingsState = context.watch<AppSettingsState>();
  
     return MaterialApp(
       debugShowCheckedModeBanner: false,
